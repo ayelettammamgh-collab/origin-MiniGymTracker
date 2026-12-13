@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniGymTracker.Views.RegistrationPage"
+             Title="הרשמה ופרופיל"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#121212">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="24">
+
+            <Label Text="MiniGymTracker"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#00E676"
+                   HorizontalOptions="Center" />
+
+            <Label Text="שלב 1: הרשמה והגדרת פרופיל מתאמן"
+                   FontSize="16"
+                   TextColor="#B0B0B0"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,10" />
+
+            <!-- פרטי הרשמה -->
+            <Entry Placeholder="שם מלא" TextColor="White" PlaceholderColor="Gray" />
+            <Entry Placeholder="כתובת אימייל" Keyboard="Email" TextColor="White" PlaceholderColor="Gray" />
+            <Entry Placeholder="סיסמה" IsPassword="True" TextColor="White" PlaceholderColor="Gray" />
+
+            <BoxView HeightRequest="1" Color="#333333" Margin="0,5" />
+
+            <!-- פרטי פרופיל מתאמן -->
+            <Label Text="פרופיל אישי ויעדים"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#00B0FF" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Entry Grid.Column="0" Placeholder="גיל" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
+                <Entry Grid.Column="1" Placeholder="שנות ניסיון" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Entry Grid.Column="0" Placeholder="משקל גוף (ק״ג)" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
+                <Entry Grid.Column="1" Placeholder="משקל יעד (ק״ג)" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
+            </Grid>
+
+            <Button Text="שמור פרופיל והירשם"
+                    BackgroundColor="#00E676"
+                    TextColor="Black"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Margin="0,15,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
