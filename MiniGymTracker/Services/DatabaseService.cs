@@ -5,9 +5,14 @@ namespace MiniGymTracker.Services;
 
 public class DatabaseService : IDatabaseService
 {
+    
+    //אובייקט חיבור 
     private SQLiteAsyncConnection? _database;
+    
+    //נתיב לקובץ המסד
     private readonly string _dbPath;
 
+        //פעולה בונה לנתיב
     public DatabaseService()
     {
         _dbPath = Constants.DatabasePath;
@@ -18,15 +23,13 @@ public class DatabaseService : IDatabaseService
         _dbPath = dbPath;
     }
 
-    // ==========================================
-    // Initialization, Clear & Seed
-    // ==========================================
-
+    //
     private async Task InitDBAsync()
     {
         if (_database != null)
             return;
 
+                //פותח חיבור חדש
         _database = new SQLiteAsyncConnection(_dbPath, Constants.Flags);
         await _database.CreateTableAsync<User>();
         await _database.CreateTableAsync<Exercise>();
@@ -67,7 +70,7 @@ public class DatabaseService : IDatabaseService
 
         var user1 = new User
         {
-            Name = "Ayelet",
+            Name = "Maya",
             Email = "ayelet@gymtracker.com",
             Password = "1234",
             Age = 18,
