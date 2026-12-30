@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
-
+using MiniGymTracker.ViewModels;
+using MiniGymTracker.Views;
 namespace MiniGymTracker;
 
 public static class MauiProgram
@@ -20,6 +21,13 @@ public static class MauiProgram
 #endif
 
         builder.Services.AddSingleton<MiniGymTracker.Services.IDatabaseService, MiniGymTracker.Services.DatabaseService>();
+        builder.Services.AddTransient<RegistrationViewModel>();
+        builder.Services.AddTransient<RegistrationPage>();
+        builder.Services.AddTransient<LoginViewModel>();
+        builder.Services.AddTransient<LoginPage>();
+        
+        
+
         return builder.Build();
     }
 }

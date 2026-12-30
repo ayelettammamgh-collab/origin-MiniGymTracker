@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MiniGymTracker.ViewModels"
+             x:DataType="vm:LoginViewModel"
+             
+             x:Class="MiniGymTracker.Views.LoginPage"
+             Title="התחברות"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#121212">
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="24" VerticalOptions="Center">
+            <Label Text="MiniGymTracker"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#00E676"
+                   HorizontalOptions="Center" />
+
+            <Label Text="התחברות"
+                   FontSize="16"
+                   TextColor="#B0B0B0"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,10" />
+
+            <Label
+                Text="{Binding ErrorMessage}"
+                FontSize="16"
+                TextColor="#FF5252"
+                HorizontalOptions="Center"
+                Margin="0,0,0,10"
+                />
+            <!-- פרטי הרשמה -->
+            <Entry Placeholder="כתובת אימייל" Text="{Binding Email}" Keyboard="Email" TextColor="White" PlaceholderColor="Gray" />
+            <Entry Placeholder="סיסמה" Text="{Binding Password}" IsPassword="True" TextColor="White" PlaceholderColor="Gray" />
+
+            <Button Text="התחבר"
+                    Command="{Binding LoginCommand}"
+                    BackgroundColor="#00E676"
+                    TextColor="Black"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Margin="0,15,0,0" />
+        </VerticalStackLayout>
+        
+    </ScrollView>
+
+        
+</ContentPage>
