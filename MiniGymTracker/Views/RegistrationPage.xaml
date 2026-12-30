@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MiniGymTracker.ViewModels"
+             x:DataType="vm:RegistrationViewModel"
              x:Class="MiniGymTracker.Views.RegistrationPage"
              Title="הרשמה ופרופיל"
              FlowDirection="RightToLeft"
@@ -21,10 +23,17 @@
                    HorizontalOptions="Center"
                    Margin="0,0,0,10" />
 
+            <Label
+                Text="{Binding ErrorMessage}"
+                FontSize="16"
+                TextColor="#FF5252"
+                HorizontalOptions="Center"
+                Margin="0,0,0,10"
+                />
             <!-- פרטי הרשמה -->
-            <Entry Placeholder="שם מלא" TextColor="White" PlaceholderColor="Gray" />
-            <Entry Placeholder="כתובת אימייל" Keyboard="Email" TextColor="White" PlaceholderColor="Gray" />
-            <Entry Placeholder="סיסמה" IsPassword="True" TextColor="White" PlaceholderColor="Gray" />
+            <Entry Placeholder="שם מלא" Text="{Binding Name}" TextColor="White" PlaceholderColor="Gray" />
+            <Entry Placeholder="כתובת אימייל" Text="{Binding Email}" Keyboard="Email" TextColor="White" PlaceholderColor="Gray" />
+            <Entry Placeholder="סיסמה" Text="{Binding Password}" IsPassword="True" TextColor="White" PlaceholderColor="Gray" />
 
             <BoxView HeightRequest="1" Color="#333333" Margin="0,5" />
 
@@ -35,22 +44,24 @@
                    TextColor="#00B0FF" />
 
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Entry Grid.Column="0" Placeholder="גיל" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
-                <Entry Grid.Column="1" Placeholder="שנות ניסיון" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
+                <Entry Grid.Column="0" Placeholder="גיל" Keyboard="Numeric" Text="{Binding AgeText}" TextColor="White" PlaceholderColor="Gray" />
+                <Entry Grid.Column="1" Placeholder="שנות ניסיון" Text="{Binding ExperienceYearsText}" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
             </Grid>
 
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Entry Grid.Column="0" Placeholder="משקל גוף (ק״ג)" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
-                <Entry Grid.Column="1" Placeholder="משקל יעד (ק״ג)" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
+                <Entry Grid.Column="0" Placeholder="משקל גוף (ק״ג)" Text="{Binding BodyWeightText}" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
+                <Entry Grid.Column="1" Placeholder="משקל יעד (ק״ג)" Text="{Binding TargetWeightText}" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
             </Grid>
 
             <Button Text="שמור פרופיל והירשם"
+                    Command="{Binding RegisterCommand}"
                     BackgroundColor="#00E676"
                     TextColor="Black"
                     FontAttributes="Bold"
                     CornerRadius="10"
                     HeightRequest="50"
                     Margin="0,15,0,0" />
+            
 
         </VerticalStackLayout>
     </ScrollView>
