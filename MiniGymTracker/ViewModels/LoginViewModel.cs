@@ -86,6 +86,12 @@ public class LoginViewModel:BaseViewModel
                 ErrorMessage = "האימייל לא קיים, צור חדש";
                 return;
             }
+            if (user.IsBlocked)
+            {
+                ErrorMessage = "החשבון שלך חסום. פני למנהל המערכת.";
+                return;
+            }
+
 
             if (user.Password!=_password)
             {
