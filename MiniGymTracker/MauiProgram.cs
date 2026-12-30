@@ -21,10 +21,13 @@ public static class MauiProgram
 #endif
 
         builder.Services.AddSingleton<MiniGymTracker.Services.IDatabaseService, MiniGymTracker.Services.DatabaseService>();
+        builder.Services.AddTransient<WelcomeViewModel>();
+        builder.Services.AddTransient<WelcomePage>();
         builder.Services.AddTransient<RegistrationViewModel>();
         builder.Services.AddTransient<RegistrationPage>();
         builder.Services.AddTransient<LoginViewModel>();
         builder.Services.AddTransient<LoginPage>();
+        
         
         
 
