@@ -35,6 +35,7 @@ public class DatabaseService : IDatabaseService
         await _database.CreateTableAsync<Exercise>();
         await _database.CreateTableAsync<WorkoutRoutine>();
         await _database.CreateTableAsync<WorkoutSet>();
+        await _database.CreateTableAsync<WorkoutSession>();
     }
 
     public async Task ClearAllDataAsync()
@@ -44,10 +45,12 @@ public class DatabaseService : IDatabaseService
         await _database.DeleteAllAsync<WorkoutRoutine>();
         await _database.DeleteAllAsync<Exercise>();
         await _database.DeleteAllAsync<User>();
+        await _database.DeleteAllAsync<WorkoutSession>();
     }
 
     public async Task SeedSampleDataAsync()
     {
+        
         await InitDBAsync();
 
         var userCount = await _database!.Table<User>().CountAsync();
@@ -95,21 +98,34 @@ public class DatabaseService : IDatabaseService
         await _database.InsertAsync(ex3);
         await _database.InsertAsync(ex4);
 
-        // Sample Workout Routines
+        // Sample Workout Routines - מכניסים קודם כדי שיקבלו Id
         var routine1 = new WorkoutRoutine { UserId = user1.Id, WorkoutType = "Push", WorkoutName = "Upper Body Push" };
         var routine2 = new WorkoutRoutine { UserId = user1.Id, WorkoutType = "Legs", WorkoutName = "Leg Day" };
 
         await _database.InsertAsync(routine1);
         await _database.InsertAsync(routine2);
 
-        // Sample Workout Sets
+// Sample Workout Session - עכשיו ל-routine1.Id כבר יש מספר אמיתי
+        var session1 = new WorkoutSession
+        {
+            UserId = user1.Id,
+            WorkoutRoutineId = routine1.Id,
+            Date = DateTime.Now.AddDays(-1)
+        };
+        await _database.InsertAsync(session1);
+
+// Sample Workout Sets
         var sets = new List<WorkoutSet>
         {
-            new() { UserId = user1.Id, ExerciseId = ex1.Id, SetNumber = 1, Weight = 40, Reps = 10 },
-            new() { UserId = user1.Id, ExerciseId = ex1.Id, SetNumber = 2, Weight = 45, Reps = 8 },
-            new() { UserId = user1.Id, ExerciseId = ex2.Id, SetNumber = 1, Weight = 60, Reps = 10 },
-            new() { UserId = user1.Id, ExerciseId = ex3.Id, SetNumber = 1, Weight = 35, Reps = 12 }
+            // סטים מתוכננים ב-Push (WorkoutSessionId = 0)
+            new() { UserId = user1.Id, ExerciseId = ex1.Id, WorkoutRoutineId = routine1.Id, WorkoutSessionId = 0, SetNumber = 1, Weight = 40, Reps = 10 },
+            new() { UserId = user1.Id, ExerciseId = ex1.Id, WorkoutRoutineId = routine1.Id, WorkoutSessionId = 0, SetNumber = 2, Weight = 45, Reps = 8 },
+
+            // סטים שבוצעו באימון של אתמול (WorkoutSessionId = session1.Id)
+            new() { UserId = user1.Id, ExerciseId = ex1.Id, WorkoutRoutineId = routine1.Id, WorkoutSessionId = session1.Id, SetNumber = 1, Weight = 40, Reps = 10 },
+            new() { UserId = user1.Id, ExerciseId = ex3.Id, WorkoutRoutineId = routine1.Id, WorkoutSessionId = session1.Id, SetNumber = 1, Weight = 35, Reps = 12 }
         };
+
 
         foreach (var set in sets)
         {
@@ -281,6 +297,58 @@ public class DatabaseService : IDatabaseService
         await InitDBAsync();
         return await _database!.DeleteAsync(workoutSet);
     }
+    
+    public async Task<List<WorkoutSet>> GetWorkoutSetsByRoutineIdAsync(int routineId)
+    {
+        await InitDBAsync();
+        return await _database!.Table<WorkoutSet>()
+            .Where(s => s.WorkoutRoutineId == routineId&&s.WorkoutSessionId==0)
+            .ToListAsync();
+    }
+    
+
+    public async Task<List<WorkoutSet>> GetWorkoutSetsBySessionIdAsync(int sessionId)
+    {
+        await InitDBAsync();
+        return await _database!.Table<WorkoutSet>()
+            .Where(s => s.WorkoutSessionId == sessionId)
+            .ToListAsync();
+    }
+
+    // ==========================================
+    // CRUD - WorkoutSession
+    // ==========================================
+
+    public async Task<List<WorkoutSession>> GetWorkoutSessionsAsync()
+    {
+        await InitDBAsync();
+        return await _database!.Table<WorkoutSession>().OrderByDescending(s=>s.Date).ToListAsync();
+    }
+
+    
+    public async Task<int> SaveWorkoutSessionAsync(WorkoutSession workoutSession)
+    {
+        await InitDBAsync();
+
+        if (workoutSession.Id != 0)
+            return await _database!.UpdateAsync(workoutSession);
+
+        return await _database!.InsertAsync(workoutSession);
+    }
+
+    public async Task<int> DeleteWorkoutSessionAsync(WorkoutSession workoutSession)
+    {
+        await InitDBAsync();
+
+        
+        var sets = await _database!.Table<WorkoutSet>()
+            .Where(s => s.WorkoutSessionId == workoutSession.Id).ToListAsync();
+        foreach (var set in sets)
+            await _database.DeleteAsync(set);
+
+        return await _database.DeleteAsync(workoutSession);
+    }
+
 
     // ==========================================
     // SQL Aggregations (AVG / SUM)

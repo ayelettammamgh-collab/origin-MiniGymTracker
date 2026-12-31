@@ -13,4 +13,11 @@ public class WorkoutSet:BaseEntity
     public double Weight{get;set;}
     
     public int Reps{get;set;}
+    //שומר גם את הid של האימון שבוצע וגם האימון הכללי
+    public int WorkoutSessionId { get; set; }
+    
+    public int WorkoutRoutineId { get; set; }
+    
+    public DateTime Date { get; set; } = DateTime.Now;
+
 }

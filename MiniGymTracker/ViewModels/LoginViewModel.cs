@@ -98,12 +98,14 @@ public class LoginViewModel:BaseViewModel
                 ErrorMessage = "סיסמה לא תקינה";
                 return;
             }
+            Preferences.Set("CurrentUserId", user.Id);
             await Shell.Current.DisplayAlert("הצלחה", $"ברוך הבא, {user.Name}!", "אישור");
-
+            await Shell.Current.GoToAsync(nameof(MainPage));
         }
         catch (Exception e)
         {
             ErrorMessage = "Login Error";
         }
+        
     }
 }
