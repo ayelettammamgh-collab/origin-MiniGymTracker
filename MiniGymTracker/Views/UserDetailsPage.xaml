@@ -35,6 +35,8 @@
         <Label Text="Change Password" FontSize="18" FontAttributes="Bold" />
         <Entry Placeholder="Current password" IsPassword="True" Text="{Binding CurrentPassword}" />
         <Entry Placeholder="New password" IsPassword="True" Text="{Binding NewPassword}" />
+        <Entry Placeholder="New password verify" IsPassword="True" Text="{Binding NewPassword2}" />
+        
         <Button Text="Change Password" Command="{Binding ChangePasswordCommand}" />
 
         <!-- הודעות סטטוס -->

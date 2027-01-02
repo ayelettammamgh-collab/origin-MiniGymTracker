@@ -1,5 +1,3 @@
-using MiniGymTracker.Models;
-using System.Windows.Input;
 using MiniGymTracker.Services;
 
 namespace MiniGymTracker.ViewModels;
@@ -33,7 +31,8 @@ public class LoginViewModel:BaseViewModel
             _email = value;
             OnPropertyChanged(); 
         }
-    }public string Password
+    }
+    public string Password
     {
         get => _password;
         set
@@ -67,12 +66,12 @@ public class LoginViewModel:BaseViewModel
     {
         ErrorMessage=string.Empty;
         
-        if (_email == ""||_email==null)
+        if (string.IsNullOrWhiteSpace(Email))
         {
             ErrorMessage = "לא הוזן אימייל";
             return;
         }
-        if (_password == ""||_password==null)
+        if (string.IsNullOrWhiteSpace(Password))
         {
             ErrorMessage = "לא הוזנה סיסמה";
             return;
@@ -80,7 +79,7 @@ public class LoginViewModel:BaseViewModel
 
         try
         {
-            var user = await _databaseService.GetUserByEmailAsync(_email.Trim());
+            var user = await _databaseService.GetUserByEmailAsync(Email.Trim().ToLower());
             if (user == null)
             {
                 ErrorMessage = "האימייל לא קיים, צור חדש";

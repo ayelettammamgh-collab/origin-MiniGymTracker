@@ -12,10 +12,11 @@ public class RegistrationViewModel:BaseViewModel
     private string _name = string.Empty;
     private string _email = string.Empty;
     private string _password = string.Empty;
-    private string _ageText = string.Empty;
-    private string _experienceYearsText = string.Empty;
-    private string _bodyWeightText = string.Empty;
-    private string _targetWeightText = string.Empty;
+    private int _age;
+    private string _verifyPassword = string.Empty;
+    private int _experienceYears;
+    private double _bodyWeight;
+    private double _targetWeight;
     private string _errorMessage = string.Empty;
 
 
@@ -48,41 +49,52 @@ public class RegistrationViewModel:BaseViewModel
             _password = value; 
             OnPropertyChanged(); 
         }
-    }public string AgeText
+    }public int Age
     {
-        get=>_ageText;
+        get=>_age;
         set
         { 
-            if (_ageText == value) return; 
-            _ageText = value; 
+            if (_age == value) return; 
+            _age = value; 
             OnPropertyChanged(); 
         }
         
-    }public string ExperienceYearsText
+    }public int ExperienceYears
     {
-        get=>_experienceYearsText;
+        get=>_experienceYears;
         set
         { 
-            if (_experienceYearsText == value) return; 
-            _experienceYearsText = value; 
+            if (_experienceYears == value) return; 
+            _experienceYears = value; 
             OnPropertyChanged(); 
         } 
-    }public string BodyWeightText
+    }public double BodyWeight
     {
-        get=>_bodyWeightText; 
+        get=>_bodyWeight; 
         set
         { 
-            if (_bodyWeightText == value) return; 
-            _bodyWeightText = value; 
+            if (_bodyWeight == value) return; 
+            _bodyWeight = value; 
             OnPropertyChanged(); 
         }
-    }public string TargetWeightText
+    }
+    public double TargetWeight
     {
-        get=>_targetWeightText; 
+        get=>_targetWeight; 
         set
         { 
-            if (_targetWeightText == value) return; 
-            _targetWeightText = value; 
+            if (_targetWeight == value) return; 
+            _targetWeight = value; 
+            OnPropertyChanged(); 
+        }
+    }
+    public string VerifyPassword
+    {
+        get=>_verifyPassword; 
+        set
+        { 
+            if (_verifyPassword == value) return; 
+            _verifyPassword = value; 
             OnPropertyChanged(); 
         }
     }
@@ -109,23 +121,25 @@ public class RegistrationViewModel:BaseViewModel
     public async Task RegisterAsync()
     {
         ErrorMessage = string.Empty;
-        if (_name == ""||_name==null)
+        if (string.IsNullOrWhiteSpace(Name))
         {
-            ErrorMessage = "לא הוזן שם";
+            ErrorMessage="Name is required";
             return;
         }
-        if (_email == ""||_email==null)
+        
+        if (string.IsNullOrWhiteSpace(Email))
         {
-            ErrorMessage = "לא הוזן אימייל";
+            ErrorMessage = "Email is required";
             return;
         }
 
-        if (!_email.Contains('@')||!_email.Contains('.'))
+        if (!Email.Trim().ToLower().Contains('@')||!Email.Trim().ToLower().Contains('.'))
         {
-            ErrorMessage = "האימייל לא תקין";
+            ErrorMessage = "Email is not valid";
             return;
         }
-        if (_password == ""||_password==null)
+        
+        if (string.IsNullOrWhiteSpace(Password))
         {
             ErrorMessage = "לא הוזנה סיסמה";
             return;
@@ -154,17 +168,34 @@ public class RegistrationViewModel:BaseViewModel
             ErrorMessage = "הסיסמה חייבת להכיל לפחות מספר אחד";
             return;
         }
-        if (!int.TryParse(AgeText, out int age) || age <= 0)
+        if (Password!=VerifyPassword)
+        {
+            ErrorMessage = "Passwords do not match";
+            return;
+        }
+        if ( Age <= 0)
         {
             ErrorMessage = "נא להזין גיל תקין";
             return;
         }
+        if ( ExperienceYears < 0)
+        {
+            ErrorMessage = "can not be negative";
+            return;
+        }
+        if ( BodyWeight <= 0)
+        {
+            ErrorMessage = "must be positive";
+            return;
+        }
+        if ( TargetWeight <= 0)
+        {
+            ErrorMessage = "must be positive";
+            return;
+        }
 
-        int.TryParse(ExperienceYearsText, out int expYears);
-        double.TryParse(BodyWeightText, out double bodyWeight);
-        double.TryParse(TargetWeightText, out double targetWeight);
 
-        var existingUser = await _databaseService.GetUserByEmailAsync(Email);
+        var existingUser = await _databaseService.GetUserByEmailAsync(Email.Trim().ToLower());
         if (existingUser != null)
         {
             ErrorMessage = "משתמש עם אימייל זה כבר קיים במערכת";
@@ -172,13 +203,13 @@ public class RegistrationViewModel:BaseViewModel
         }
 
         var newUser = new User();
-        newUser.Email = Email;
+        newUser.Email = Email.Trim().ToLower();
         newUser.Password = Password;
-        newUser.Age = age;
-        newUser.ExperienceYears = expYears;
-        newUser.BodyWeight = bodyWeight;
-        newUser.TargetWeight = targetWeight;
-        newUser.Name = _name;
+        newUser.Age = Age;
+        newUser.ExperienceYears = ExperienceYears;
+        newUser.BodyWeight = BodyWeight;
+        newUser.TargetWeight = TargetWeight;
+        newUser.Name = _name.Trim();
         await _databaseService.SaveUserAsync(newUser);
         Preferences.Set("CurrentUserId", newUser.Id);
         await Shell.Current.DisplayAlert("הצלחה", "נרשמת בהצלחה למערכת!", "אישור");

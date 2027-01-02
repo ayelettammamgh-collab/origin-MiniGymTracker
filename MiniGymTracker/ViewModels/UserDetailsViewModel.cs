@@ -19,6 +19,8 @@ public class UserDetailsViewModel:BaseViewModel
     private string _errorMessage = string.Empty;
     private string _successMessage = string.Empty;
     private string _newPassword=string.Empty;
+    private string _newPassword2=string.Empty;
+    
     private double _bodyWeight;
     private double _targetWeight;
 
@@ -105,6 +107,16 @@ public class UserDetailsViewModel:BaseViewModel
             OnPropertyChanged();
         }
     }
+    public string NewPassword2
+    {
+        get=>_newPassword2;
+        set
+        {
+            if (_newPassword2 == value)return;
+            _newPassword2 = value;
+            OnPropertyChanged();
+        }
+    }
     public string ErrorMessage
     {
         get=>_errorMessage; 
@@ -125,6 +137,7 @@ public class UserDetailsViewModel:BaseViewModel
             OnPropertyChanged(); 
         }
     }
+    
     
     
     public ICommand? SaveDetailsCommand { get; }
@@ -166,13 +179,13 @@ public class UserDetailsViewModel:BaseViewModel
             return;
         }
 
-        if (!Email.Trim().Contains('@')||!Email.Trim().Contains('.'))
+        if (!Email.Trim().ToLower().Contains('@')||!Email.Trim().ToLower().Contains('.'))
         {
             ErrorMessage = "Email is not valid";
             return;
         }
 
-        if (Email.Trim() != CurrentUser.Email&&await _databaseService.GetUserByEmailAsync(Email.Trim()) != null)
+        if (Email.Trim().ToLower() != CurrentUser.Email&&await _databaseService.GetUserByEmailAsync(Email.Trim().ToLower()) != null)
         {
             ErrorMessage = "Email is already in use";
             return;
@@ -202,7 +215,7 @@ public class UserDetailsViewModel:BaseViewModel
             return;
         }
         CurrentUser.Name = Name.Trim();
-        CurrentUser.Email = Email.Trim();
+        CurrentUser.Email = Email.Trim().ToLower();
         CurrentUser.Age = Age;
         CurrentUser.ExperienceYears = ExperienceYears;
         CurrentUser.BodyWeight = BodyWeight;
@@ -266,11 +279,18 @@ public class UserDetailsViewModel:BaseViewModel
             ErrorMessage = "הסיסמה חייבת להכיל לפחות מספר אחד";
             return;
         }
+
+        if (NewPassword!=NewPassword2)
+        {
+            ErrorMessage = "Passwords do not match";
+            return;
+        }
         CurrentUser.Password=NewPassword;
         await _databaseService.SaveUserAsync(CurrentUser);
         SuccessMessage="Password changed";
         CurrentPassword = string.Empty;
         NewPassword = string.Empty;
+        NewPassword2 = string.Empty;
     }
 
     public async Task LogoutAsync()

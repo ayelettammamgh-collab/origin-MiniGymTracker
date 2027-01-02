@@ -63,7 +63,7 @@
                                 StrokeThickness="1"
                                 StrokeShape="RoundRectangle 14"
                                 Padding="14,2">
-                            <Entry Placeholder="למשל: מאיה כהן"
+                            <Entry
                                    Text="{Binding Name}"
                                    TextColor="#1E293B"
                                    PlaceholderColor="#A8A29E"
@@ -82,7 +82,7 @@
                                 StrokeThickness="1"
                                 StrokeShape="RoundRectangle 14"
                                 Padding="14,2">
-                            <Entry Placeholder="name@example.com"
+                            <Entry 
                                    Text="{Binding Email}"
                                    Keyboard="Email"
                                    TextColor="#1E293B"
@@ -104,6 +104,22 @@
                                 Padding="14,2">
                             <Entry Placeholder="••••••••"
                                    Text="{Binding Password}"
+                                   IsPassword="True"
+                                   TextColor="#1E293B"
+                                   PlaceholderColor="#A8A29E"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                        <Label Text="אימות סיסמה"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#1E293B" />
+                        <Border BackgroundColor="#FAF9F6"
+                                Stroke="#E2DDD3"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="14,2">
+                            <Entry Placeholder="••••••••"
+                                   Text="{Binding VerifyPassword}"
                                    IsPassword="True"
                                    TextColor="#1E293B"
                                    PlaceholderColor="#A8A29E"
@@ -147,7 +163,7 @@
                                     Padding="12,2">
                                 <Entry Placeholder="18"
                                        Keyboard="Numeric"
-                                       Text="{Binding AgeText}"
+                                       Text="{Binding Age}"
                                        TextColor="#1E293B"
                                        PlaceholderColor="#A8A29E"
                                        BackgroundColor="Transparent" />
@@ -166,7 +182,7 @@
                                     Padding="12,2">
                                 <Entry Placeholder="2"
                                        Keyboard="Numeric"
-                                       Text="{Binding ExperienceYearsText}"
+                                       Text="{Binding ExperienceYears}"
                                        TextColor="#1E293B"
                                        PlaceholderColor="#A8A29E"
                                        BackgroundColor="Transparent" />
@@ -188,7 +204,7 @@
                                     Padding="12,2">
                                 <Entry Placeholder="60"
                                        Keyboard="Numeric"
-                                       Text="{Binding BodyWeightText}"
+                                       Text="{Binding BodyWeight}"
                                        TextColor="#1E293B"
                                        PlaceholderColor="#A8A29E"
                                        BackgroundColor="Transparent" />
@@ -207,7 +223,7 @@
                                     Padding="12,2">
                                 <Entry Placeholder="58"
                                        Keyboard="Numeric"
-                                       Text="{Binding TargetWeightText}"
+                                       Text="{Binding TargetWeight}"
                                        TextColor="#1E293B"
                                        PlaceholderColor="#A8A29E"
                                        BackgroundColor="Transparent" />
