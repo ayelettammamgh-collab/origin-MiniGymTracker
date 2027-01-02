@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniGymTracker.Views.AddRoutinePage"
+             x:Name="AddRoutinePageRoot"
+             Title="{Binding Title}">
+   <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- פרטי תוכנית האימון -->
+            <Label Text="שם תוכנית האימון" FontAttributes="Bold" />
+            <Entry Placeholder="למשל: אימון רגליים"
+                   Text="{Binding WorkoutName}" />
+
+            <Label Text="סוג האימון" FontAttributes="Bold" />
+            <Entry Placeholder="למשל: כוח / אירובי / פלג גוף עליון"
+                   Text="{Binding WorkoutType}" />
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,5" />
+
+            <!-- הוספת תרגיל -->
+            <Label Text="הוספת תרגילים" FontAttributes="Bold" FontSize="16" />
+            <Entry Placeholder="שם התרגיל (למשל: סקוואט)"
+                   Text="{Binding ExerciseName}" />
+
+            <Button Text="+ הוסף תרגיל לרשימה"
+                    Command="{Binding AddExerciseCommand}" />
+
+            <!-- רשימת התרגילים שנוספו -->
+            <CollectionView ItemsSource="{Binding Exercises}"
+                            EmptyView="עדיין לא נוספו תרגילים">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="12" Margin="0,5" CornerRadius="8" BorderColor="LightGray">
+                            <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                                    <Label Text="{Binding MuscleGroup, StringFormat='קבוצת שרירים: {0}'}" FontSize="13" TextColor="Gray" />
+                                    <Label Text="{Binding RecommendedRestTime, StringFormat='מנוחה מומלצת: {0} שניות'}" FontSize="13" TextColor="Gray" />
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="1"
+                                        Text="מחק"
+                                        BackgroundColor="IndianRed"
+                                        TextColor="White"
+                                        VerticalOptions="Center"
+                                        Command="{Binding Source={x:Reference AddRoutinePageRoot}, Path=BindingContext.RemoveExerciseCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- הודעת שגיאה -->
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- כפתורי שמירה וביטול -->
+            <Button Text="שמור תוכנית אימון"
+                    Command="{Binding SaveRoutineCommand}"
+                    BackgroundColor="SeaGreen"
+                    TextColor="White"
+                    FontAttributes="Bold" />
+
+            <Button Text="ביטול"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="Gray"
+                    TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

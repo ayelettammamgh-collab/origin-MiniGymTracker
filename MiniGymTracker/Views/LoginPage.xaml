@@ -1,50 +1,119 @@
-<?xml version="1.0" encoding="utf-8"?>
-
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:MiniGymTracker.ViewModels"
-             x:DataType="vm:LoginViewModel"
-             
              x:Class="MiniGymTracker.Views.LoginPage"
              Title="התחברות"
+             BackgroundColor="#F7F5F0"
              FlowDirection="RightToLeft"
-             BackgroundColor="#121212">
+             Shell.BackgroundColor="#F7F5F0"
+             Shell.TitleColor="#1E293B"
+             Shell.ForegroundColor="#0F766E">
+
     <ScrollView>
-        <VerticalStackLayout Spacing="14" Padding="24" VerticalOptions="Center">
-            <Label Text="MiniGymTracker"
-                   FontSize="30"
-                   FontAttributes="Bold"
-                   TextColor="#00E676"
-                   HorizontalOptions="Center" />
+        <VerticalStackLayout Padding="24,32"
+                             Spacing="24"
+                             VerticalOptions="Center">
 
-            <Label Text="התחברות"
-                   FontSize="16"
-                   TextColor="#B0B0B0"
-                   HorizontalOptions="Center"
-                   Margin="0,0,0,10" />
+            <!-- כותרת מותג -->
+            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                <Label Text="MINI GYM TRACKER"
+                       FontSize="12"
+                       CharacterSpacing="2"
+                       FontAttributes="Bold"
+                       TextColor="#0F766E"
+                       HorizontalOptions="Center" />
+                <Label Text="התחברות לחשבון"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#1E293B"
+                       HorizontalOptions="Center" />
+                <Label Text="הזיני את הפרטים שלך כדי להמשיך לאימונים"
+                       FontSize="14"
+                       TextColor="#78716C"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
 
-            <Label
-                Text="{Binding ErrorMessage}"
-                FontSize="16"
-                TextColor="#FF5252"
-                HorizontalOptions="Center"
-                Margin="0,0,0,10"
-                />
-            <!-- פרטי הרשמה -->
-            <Entry Placeholder="כתובת אימייל" Text="{Binding Email}" Keyboard="Email" TextColor="White" PlaceholderColor="Gray" />
-            <Entry Placeholder="סיסמה" Text="{Binding Password}" IsPassword="True" TextColor="White" PlaceholderColor="Gray" />
+            <!-- כרטיסיית טופס -->
+            <Border BackgroundColor="#FFFFFF"
+                    Stroke="#EAE5DC"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="22,26">
+                <Border.Shadow>
+                    <Shadow Brush="#14000000"
+                            Offset="0,8"
+                            Radius="18" />
+                </Border.Shadow>
 
-            <Button Text="התחבר"
-                    Command="{Binding LoginCommand}"
-                    BackgroundColor="#00E676"
-                    TextColor="Black"
-                    FontAttributes="Bold"
-                    CornerRadius="10"
-                    HeightRequest="50"
-                    Margin="0,15,0,0" />
+                <VerticalStackLayout Spacing="18">
+
+                    <!-- אימייל -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="אימייל"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#1E293B" />
+                        <Border BackgroundColor="#FAF9F6"
+                                Stroke="#E2DDD3"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="14,4">
+                            <Entry Text="{Binding Email}"
+                                   Placeholder="name@example.com"
+                                   PlaceholderColor="#A8A29E"
+                                   TextColor="#1E293B"
+                                   Keyboard="Email"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- סיסמה -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="סיסמה"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#1E293B" />
+                        <Border BackgroundColor="#FAF9F6"
+                                Stroke="#E2DDD3"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="14,4">
+                            <Entry Text="{Binding Password}"
+                                   Placeholder="••••••••"
+                                   PlaceholderColor="#A8A29E"
+                                   TextColor="#1E293B"
+                                   IsPassword="True"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- הודעת שגיאה -->
+                    <Label Text="{Binding ErrorMessage}"
+                           TextColor="#DC2626"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+
+                    <!-- כפתור התחברות -->
+                    <Button Text="התחברות"
+                            Command="{Binding LoginCommand}"
+                            BackgroundColor="#0F766E"
+                            TextColor="#FFFFFF"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            CornerRadius="16"
+                            HeightRequest="54"
+                            Margin="0,4,0,0">
+                        <Button.Shadow>
+                            <Shadow Brush="#260F766E"
+                                    Offset="0,6"
+                                    Radius="12" />
+                        </Button.Shadow>
+                    </Button>
+
+                </VerticalStackLayout>
+            </Border>
+
         </VerticalStackLayout>
-        
     </ScrollView>
-
-        
 </ContentPage>

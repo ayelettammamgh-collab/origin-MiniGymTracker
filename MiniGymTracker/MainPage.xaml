@@ -2,44 +2,136 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MiniGymTracker.MainPage"
-             Title="האימונים שלי">
+             Title="האימונים שלי"
+             BackgroundColor="#F7F5F0"
+             FlowDirection="RightToLeft"
+             Shell.BackgroundColor="#F7F5F0"
+             Shell.TitleColor="#1E293B"
+             Shell.ForegroundColor="#0F766E">
 
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-            <Label
-                Text="תוכניות האימון שלי"
-                FontSize="24"
-                FontAttributes="Bold"
-                HorizontalOptions="Center"
-                />
+    <Grid RowDefinitions="Auto, *, Auto" Padding="24,16,24,24">
 
-            <CollectionView ItemsSource="{Binding Routines}">
-                <CollectionView.EmptyView>
-                    <Label Text="עדיין לא הוספת תוכניות אימון."
-                           HorizontalOptions="Center"
-                           Margin="0,30,0,0"
-                           TextColor="Gray" />
-                </CollectionView.EmptyView>
-
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Border StrokeThickness="1"
-                                StrokeShape="RoundRectangle 12"
-                                Padding="15"
-                                Margin="0,0,0,10">
-                            <VerticalStackLayout Spacing="4">
-                                <Label Text="{Binding WorkoutName}"
-                                       FontSize="18"
-                                       FontAttributes="Bold" />
-                                <Label Text="{Binding WorkoutType}"
-                                       FontSize="14"
-                                       TextColor="Gray" />
-                            </VerticalStackLayout>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+        <!-- כותרת עליונה מינימליסטית -->
+        <VerticalStackLayout Grid.Row="0" Spacing="4" Margin="0,4,0,24">
+            <Label Text="MINI GYM TRACKER"
+                   FontSize="12"
+                   CharacterSpacing="2"
+                   FontAttributes="Bold"
+                   TextColor="#0F766E" />
+            <Label Text="תוכניות האימון שלי"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B" />
         </VerticalStackLayout>
 
+        <!-- רשימת תוכניות האימון -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Routines}"
+                        SelectionMode="None">
+
+            <!-- תצוגה כשאין עדיין תוכניות -->
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center"
+                                     HorizontalOptions="Center"
+                                     Spacing="14"
+                                     Padding="32">
+                    <Border BackgroundColor="#E6F4F1"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 36"
+                            HeightRequest="72"
+                            WidthRequest="72"
+                            HorizontalOptions="Center">
+                        <Label Text="✦"
+                               FontSize="28"
+                               TextColor="#0F766E"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+                    <Label Text="עדיין אין תוכניות אימון"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"
+                           HorizontalOptions="Center" />
+                    <Label Text="צרי את התוכנית הראשונה שלך כדי להתחיל לעקוב אחרי האימונים"
+                           FontSize="14"
+                           TextColor="#78716C"
+                           HorizontalTextAlignment="Center"
+                           LineHeight="1.2" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <!-- עיצוב כרטיסיית אימון -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="#FFFFFF"
+                            Stroke="#EAE5DC"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 20"
+                            Padding="20,18"
+                            Margin="0,0,0,16">
+                        <Border.Shadow>
+                            <Shadow Brush="#14000000"
+                                    Offset="0,6"
+                                    Radius="14" />
+                        </Border.Shadow>
+
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12" VerticalOptions="Center">
+
+                            <VerticalStackLayout Grid.Column="0" Spacing="10">
+                                <Label Text="{Binding WorkoutName}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="#1E293B" />
+
+                                <!-- תגית עדינה לסוג האימון -->
+                                <Border BackgroundColor="#E6F4F1"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,5"
+                                        HorizontalOptions="Start">
+                                    <Label Text="{Binding WorkoutType}"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#0F766E" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- כפתור התחלת אימון נקי -->
+                            <Border Grid.Column="1"
+                                    BackgroundColor="#0F766E"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 14"
+                                    Padding="16,10"
+                                    VerticalOptions="Center">
+                                <Label Text="התחל אימון"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="#FFFFFF" />
+                            </Border>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- כפתור ראשי בתחתית המסך -->
+        <Button Grid.Row="2"
+                Text="+  תוכנית אימון חדשה"
+                Command="{Binding AddWorkoutRoutine}"
+                BackgroundColor="#0F766E"
+                TextColor="#FFFFFF"
+                FontAttributes="Bold"
+                FontSize="16"
+                CornerRadius="16"
+                HeightRequest="56"
+                Margin="0,12,0,0">
+            <Button.Shadow>
+                <Shadow Brush="#260F766E"
+                        Offset="0,6"
+                        Radius="12" />
+            </Button.Shadow>
+        </Button>
+
+    </Grid>
 </ContentPage>

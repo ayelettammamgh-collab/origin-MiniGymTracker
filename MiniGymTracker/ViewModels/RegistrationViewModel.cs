@@ -85,7 +85,8 @@ public class RegistrationViewModel:BaseViewModel
             _targetWeightText = value; 
             OnPropertyChanged(); 
         }
-    }public string ErrorMessage
+    }
+    public string ErrorMessage
     {
         get=>_errorMessage; 
         set
@@ -179,7 +180,9 @@ public class RegistrationViewModel:BaseViewModel
         newUser.TargetWeight = targetWeight;
         newUser.Name = _name;
         await _databaseService.SaveUserAsync(newUser);
+        Preferences.Set("CurrentUserId", newUser.Id);
         await Shell.Current.DisplayAlert("הצלחה", "נרשמת בהצלחה למערכת!", "אישור");
+        await Shell.Current.GoToAsync(nameof(MainPage));
 
     }
     

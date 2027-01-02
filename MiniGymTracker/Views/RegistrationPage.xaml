@@ -6,62 +6,240 @@
              x:Class="MiniGymTracker.Views.RegistrationPage"
              Title="הרשמה ופרופיל"
              FlowDirection="RightToLeft"
-             BackgroundColor="#121212">
+             BackgroundColor="#F7F5F0"
+             Shell.BackgroundColor="#F7F5F0"
+             Shell.TitleColor="#1E293B"
+             Shell.ForegroundColor="#0F766E">
 
     <ScrollView>
-        <VerticalStackLayout Spacing="14" Padding="24">
+        <VerticalStackLayout Padding="24,20,24,36" Spacing="22">
 
-            <Label Text="MiniGymTracker"
-                   FontSize="30"
+            <!-- כותרת עליונה -->
+            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                <Label Text="MINI GYM TRACKER"
+                       FontSize="12"
+                       CharacterSpacing="2"
+                       FontAttributes="Bold"
+                       TextColor="#0F766E"
+                       HorizontalOptions="Center" />
+                <Label Text="יצירת חשבון ופרופיל"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#1E293B"
+                       HorizontalOptions="Center" />
+                <Label Text="הגדירי את הפרטים האישיים והיעדים שלך"
+                       FontSize="14"
+                       TextColor="#78716C"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- כרטיסיית פרטי חשבון -->
+            <Border BackgroundColor="#FFFFFF"
+                    Stroke="#EAE5DC"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="20,22">
+                <Border.Shadow>
+                    <Shadow Brush="#14000000"
+                            Offset="0,8"
+                            Radius="18" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label Text="פרטי התחברות"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#0F766E" />
+
+                    <!-- שם מלא -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="שם מלא"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#1E293B" />
+                        <Border BackgroundColor="#FAF9F6"
+                                Stroke="#E2DDD3"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="14,2">
+                            <Entry Placeholder="למשל: מאיה כהן"
+                                   Text="{Binding Name}"
+                                   TextColor="#1E293B"
+                                   PlaceholderColor="#A8A29E"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- אימייל -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="כתובת אימייל"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#1E293B" />
+                        <Border BackgroundColor="#FAF9F6"
+                                Stroke="#E2DDD3"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="14,2">
+                            <Entry Placeholder="name@example.com"
+                                   Text="{Binding Email}"
+                                   Keyboard="Email"
+                                   TextColor="#1E293B"
+                                   PlaceholderColor="#A8A29E"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- סיסמה -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="סיסמה"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#1E293B" />
+                        <Border BackgroundColor="#FAF9F6"
+                                Stroke="#E2DDD3"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="14,2">
+                            <Entry Placeholder="••••••••"
+                                   Text="{Binding Password}"
+                                   IsPassword="True"
+                                   TextColor="#1E293B"
+                                   PlaceholderColor="#A8A29E"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- כרטיסיית פרופיל מתאמן ויעדים -->
+            <Border BackgroundColor="#FFFFFF"
+                    Stroke="#EAE5DC"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="20,22">
+                <Border.Shadow>
+                    <Shadow Brush="#14000000"
+                            Offset="0,8"
+                            Radius="18" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label Text="פרופיל אישי ויעדים"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#0F766E" />
+
+                    <!-- גיל ושנות ניסיון -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="גיל"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#1E293B" />
+                            <Border BackgroundColor="#FAF9F6"
+                                    Stroke="#E2DDD3"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 14"
+                                    Padding="12,2">
+                                <Entry Placeholder="18"
+                                       Keyboard="Numeric"
+                                       Text="{Binding AgeText}"
+                                       TextColor="#1E293B"
+                                       PlaceholderColor="#A8A29E"
+                                       BackgroundColor="Transparent" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="שנות ניסיון"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#1E293B" />
+                            <Border BackgroundColor="#FAF9F6"
+                                    Stroke="#E2DDD3"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 14"
+                                    Padding="12,2">
+                                <Entry Placeholder="2"
+                                       Keyboard="Numeric"
+                                       Text="{Binding ExperienceYearsText}"
+                                       TextColor="#1E293B"
+                                       PlaceholderColor="#A8A29E"
+                                       BackgroundColor="Transparent" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- משקל גוף ומשקל יעד -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="משקל גוף (ק״ג)"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#1E293B" />
+                            <Border BackgroundColor="#FAF9F6"
+                                    Stroke="#E2DDD3"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 14"
+                                    Padding="12,2">
+                                <Entry Placeholder="60"
+                                       Keyboard="Numeric"
+                                       Text="{Binding BodyWeightText}"
+                                       TextColor="#1E293B"
+                                       PlaceholderColor="#A8A29E"
+                                       BackgroundColor="Transparent" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="משקל יעד (ק״ג)"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#1E293B" />
+                            <Border BackgroundColor="#FAF9F6"
+                                    Stroke="#E2DDD3"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 14"
+                                    Padding="12,2">
+                                <Entry Placeholder="58"
+                                       Keyboard="Numeric"
+                                       Text="{Binding TargetWeightText}"
+                                       TextColor="#1E293B"
+                                       PlaceholderColor="#A8A29E"
+                                       BackgroundColor="Transparent" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- הודעת שגיאה -->
+            <Label Text="{Binding ErrorMessage}"
+                   FontSize="14"
                    FontAttributes="Bold"
-                   TextColor="#00E676"
+                   TextColor="#DC2626"
                    HorizontalOptions="Center" />
 
-            <Label Text="שלב 1: הרשמה והגדרת פרופיל מתאמן"
-                   FontSize="16"
-                   TextColor="#B0B0B0"
-                   HorizontalOptions="Center"
-                   Margin="0,0,0,10" />
-
-            <Label
-                Text="{Binding ErrorMessage}"
-                FontSize="16"
-                TextColor="#FF5252"
-                HorizontalOptions="Center"
-                Margin="0,0,0,10"
-                />
-            <!-- פרטי הרשמה -->
-            <Entry Placeholder="שם מלא" Text="{Binding Name}" TextColor="White" PlaceholderColor="Gray" />
-            <Entry Placeholder="כתובת אימייל" Text="{Binding Email}" Keyboard="Email" TextColor="White" PlaceholderColor="Gray" />
-            <Entry Placeholder="סיסמה" Text="{Binding Password}" IsPassword="True" TextColor="White" PlaceholderColor="Gray" />
-
-            <BoxView HeightRequest="1" Color="#333333" Margin="0,5" />
-
-            <!-- פרטי פרופיל מתאמן -->
-            <Label Text="פרופיל אישי ויעדים"
-                   FontSize="18"
-                   FontAttributes="Bold"
-                   TextColor="#00B0FF" />
-
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Entry Grid.Column="0" Placeholder="גיל" Keyboard="Numeric" Text="{Binding AgeText}" TextColor="White" PlaceholderColor="Gray" />
-                <Entry Grid.Column="1" Placeholder="שנות ניסיון" Text="{Binding ExperienceYearsText}" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
-            </Grid>
-
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Entry Grid.Column="0" Placeholder="משקל גוף (ק״ג)" Text="{Binding BodyWeightText}" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
-                <Entry Grid.Column="1" Placeholder="משקל יעד (ק״ג)" Text="{Binding TargetWeightText}" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
-            </Grid>
-
+            <!-- כפתור שמירה והרשמה -->
             <Button Text="שמור פרופיל והירשם"
                     Command="{Binding RegisterCommand}"
-                    BackgroundColor="#00E676"
-                    TextColor="Black"
+                    BackgroundColor="#0F766E"
+                    TextColor="#FFFFFF"
                     FontAttributes="Bold"
-                    CornerRadius="10"
-                    HeightRequest="50"
-                    Margin="0,15,0,0" />
-            
+                    FontSize="16"
+                    CornerRadius="16"
+                    HeightRequest="56">
+                <Button.Shadow>
+                    <Shadow Brush="#260F766E"
+                            Offset="0,6"
+                            Radius="12" />
+                </Button.Shadow>
+            </Button>
 
         </VerticalStackLayout>
     </ScrollView>

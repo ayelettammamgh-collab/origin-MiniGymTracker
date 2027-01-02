@@ -29,6 +29,9 @@ public static class MauiProgram
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<MainViewModel>();
         builder.Services.AddTransient<MainPage>();
+        builder.Services.AddTransient<AddRoutineViewModel>();
+        builder.Services.AddTransient<AddRoutinePage>();
+
         
         
         
