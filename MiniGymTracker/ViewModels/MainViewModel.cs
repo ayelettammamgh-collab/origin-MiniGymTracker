@@ -11,7 +11,7 @@ public class MainViewModel:BaseViewModel
     private readonly IDatabaseService _databaseService;
     public ObservableCollection<WorkoutRoutine> Routines { get; } = new();
 
-    public ICommand? AddWorkoutRoutine;
+    public ICommand? AddWorkoutRoutine { get; }
 
     public MainViewModel(IDatabaseService databaseService)
     {
@@ -27,7 +27,7 @@ public class MainViewModel:BaseViewModel
         if (currentUserId == 0)
             return;
 
-        var workoutRoutines = await _databaseService.GetWorkoutRoutinesAsync();
+        var workoutRoutines = await _databaseService.GetWorkoutRoutinesByUserIdAsync(currentUserId);
         Routines.Clear();
         foreach (var w in workoutRoutines)
         {

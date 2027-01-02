@@ -126,7 +126,7 @@
                 CornerRadius="16"
                 HeightRequest="56"
                 Margin="0,12,0,0">
-            <Button.Shadow>
+            <Button.Shadow> 
                 <Shadow Brush="#260F766E"
                         Offset="0,6"
                         Radius="12" />
