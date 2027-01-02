@@ -11,18 +11,46 @@
 
     <Grid RowDefinitions="Auto, *, Auto" Padding="24,16,24,24">
 
-        <!-- כותרת עליונה מינימליסטית -->
-        <VerticalStackLayout Grid.Row="0" Spacing="4" Margin="0,4,0,24">
-            <Label Text="MINI GYM TRACKER"
-                   FontSize="12"
-                   CharacterSpacing="2"
-                   FontAttributes="Bold"
-                   TextColor="#0F766E" />
-            <Label Text="תוכניות האימון שלי"
-                   FontSize="28"
-                   FontAttributes="Bold"
-                   TextColor="#1E293B" />
-        </VerticalStackLayout>
+        <!-- כותרת עליונה מינימליסטית + כפתור פרופיל -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*, Auto"
+              ColumnSpacing="12"
+              VerticalOptions="Center"
+              Margin="0,4,0,24">
+
+            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                <Label Text="MINI GYM TRACKER"
+                       FontSize="12"
+                       CharacterSpacing="2"
+                       FontAttributes="Bold"
+                       TextColor="#0F766E" />
+                <Label Text="תוכניות האימון שלי"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#1E293B" />
+            </VerticalStackLayout>
+
+            <Border Grid.Column="1"
+                    BackgroundColor="#E6F4F1"
+                    Stroke="#CBE7E1"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="14,10"
+                    VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ViewDetailsCommand}" />
+                </Border.GestureRecognizers>
+
+                <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                    <Label Text="👤" FontSize="15" VerticalOptions="Center" />
+                    <Label Text="הפרופיל שלי"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#0F766E"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+        </Grid>
 
         <!-- רשימת תוכניות האימון -->
         <CollectionView Grid.Row="1"
@@ -118,7 +146,7 @@
         <!-- כפתור ראשי בתחתית המסך -->
         <Button Grid.Row="2"
                 Text="+  תוכנית אימון חדשה"
-                Command="{Binding AddWorkoutRoutine}"
+                Command="{Binding AddWorkoutRoutineCommand}"
                 BackgroundColor="#0F766E"
                 TextColor="#FFFFFF"
                 FontAttributes="Bold"
@@ -126,7 +154,7 @@
                 CornerRadius="16"
                 HeightRequest="56"
                 Margin="0,12,0,0">
-            <Button.Shadow> 
+            <Button.Shadow>
                 <Shadow Brush="#260F766E"
                         Offset="0,6"
                         Radius="12" />

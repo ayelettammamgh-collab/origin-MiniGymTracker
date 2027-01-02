@@ -36,7 +36,6 @@
                             <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
                                 <VerticalStackLayout Grid.Column="0" Spacing="2">
                                     <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
-                                    <Label Text="{Binding MuscleGroup, StringFormat='קבוצת שרירים: {0}'}" FontSize="13" TextColor="Gray" />
                                     <Label Text="{Binding RecommendedRestTime, StringFormat='מנוחה מומלצת: {0} שניות'}" FontSize="13" TextColor="Gray" />
                                 </VerticalStackLayout>
 

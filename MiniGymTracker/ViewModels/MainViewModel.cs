@@ -11,14 +11,16 @@ public class MainViewModel:BaseViewModel
     private readonly IDatabaseService _databaseService;
     public ObservableCollection<WorkoutRoutine> Routines { get; } = new();
 
-    public ICommand? AddWorkoutRoutine { get; }
+    public ICommand? AddWorkoutRoutineCommand { get; }
+    public ICommand? ViewDetailsCommand { get; }
 
     public MainViewModel(IDatabaseService databaseService)
     {
         _databaseService = databaseService;
         Title = "My Workouts";
 
-        AddWorkoutRoutine = new Command(async () => await Shell.Current.GoToAsync(nameof(AddRoutinePage)));
+        AddWorkoutRoutineCommand = new Command(async () => await Shell.Current.GoToAsync(nameof(AddRoutinePage)));
+        ViewDetailsCommand = new Command(async () => await Shell.Current.GoToAsync(nameof(UserDetailsPage)));
     }
 
     public async Task LoadingAsync()

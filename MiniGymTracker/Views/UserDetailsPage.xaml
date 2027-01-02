@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniGymTracker.Views.UserDetailsPage"
+             Title="{Binding Title}">
+    
+    <ScrollView>
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <!-- כפתור בית למעלה -->
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Main Page"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{DynamicResource Primary}" />
+        </HorizontalStackLayout>
+
+        <Label Text="User Details" FontSize="24" FontAttributes="Bold" />
+
+        <!-- כל השדות שמשנים -->
+        <Entry Placeholder="Name" Text="{Binding Name}" />
+        <Entry Placeholder="Email" Keyboard="Email" Text="{Binding Email}" />
+        <Entry Placeholder="Age" Keyboard="Numeric" Text="{Binding Age}" />
+        <Entry Placeholder="Experience (years)" Keyboard="Numeric" Text="{Binding ExperienceYears}" />
+        <Entry Placeholder="Body weight" Keyboard="Numeric" Text="{Binding BodyWeight}" />
+        <Entry Placeholder="Target weight" Keyboard="Numeric" Text="{Binding TargetWeight}" />
+
+        <!-- כפתור שמירת פרטים -->
+        <Button Text="Save Details" Command="{Binding SaveDetailsCommand}" />
+
+        <BoxView HeightRequest="1" Color="LightGray" Margin="0,12" />
+
+        <!-- אזור הסיסמה מתחת -->
+        <Label Text="Change Password" FontSize="18" FontAttributes="Bold" />
+        <Entry Placeholder="Current password" IsPassword="True" Text="{Binding CurrentPassword}" />
+        <Entry Placeholder="New password" IsPassword="True" Text="{Binding NewPassword}" />
+        <Button Text="Change Password" Command="{Binding ChangePasswordCommand}" />
+
+        <!-- הודעות סטטוס -->
+        <Label Text="{Binding ErrorMessage}" TextColor="Red" />
+        <Label Text="{Binding SuccessMessage}" TextColor="Green" />
+
+        <!-- התנתקות -->
+        <Button Text="Log Out" Command="{Binding LogoutCommand}" Margin="0,16,0,0" />
+
+    </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
